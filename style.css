@@ -1,3 +1,13 @@
 body {
-    background-color: rgb(15, 173, 68);
+    background-color: rgb(169, 134, 233);
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+}
+
+nav a:hover {
+    color:red;
+    transition: color 0.3s;
 }
