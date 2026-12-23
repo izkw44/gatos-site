@@ -163,10 +163,41 @@ h1 {
     font-family: 'Sarina', cursive;
     color: rgb(90, 55, 30);
     text-shadow: 5px 5px 0px rgba(255, 253, 253, 0.7); /* sombra do texto: 5px à direita, 5px abaixo, sem desfoque */
-    font-size: 90px;
+    font-size: 75px;
+    line-height: 1.2; /* altura de cada linha: 1.2 vezes o tamanho da letra */
     background-color: rgb(235,215,185);
-    padding: 20px;
-    border-radius: 30px;
+    width: fit-content; /* a forma abraça o texto, em vez de ir de ponta a ponta */
+    max-width: 480px; /* largura máxima do texto: por isso ele quebra em duas linhas */
+    margin: 75px auto 40px; /* cima, lados, baixo. O auto nos lados centraliza */
+    padding: 20px 50px 30px; /* espaço dentro: cima, lados, baixo */
+    border-radius: 90px; /* bem redondo, como a cabeça de um gato */
+    /* sombra que segue o contorno inteiro, orelhas também (o box-shadow seguiria só o retângulo) */
+    filter: drop-shadow(0 4px 8px rgba(90, 55, 30, 0.35));
+    position: relative; /* vira a referência para posicionar as orelhas */
+}
+
+/* ORELHAS DE GATO
+   ::before e ::after criam dois elementos extras só pelo CSS, sem mexer no HTML.
+   Cada orelha é um quadrado girado, meio escondido atrás do título: só a ponta aparece. */
+h1::before,
+h1::after {
+    content: ""; /* obrigatório: sem ele o elemento não aparece. Vazio = sem texto */
+    position: absolute;
+    top: -30px; /* negativo = sobe para fora da forma */
+    width: 110px;
+    height: 110px;
+    background-color: rgb(235,215,185); /* mesma cor da forma, para parecer uma peça só */
+    border-radius: 18px; /* deixa a ponta da orelha arredondada */
+    transform: rotate(45deg); /* gira o quadrado e ele vira um losango, com a ponta para cima */
+    z-index: -1; /* fica atrás do texto */
+}
+
+h1::before {
+    left: 50px; /* orelha esquerda */
+}
+
+h1::after {
+    right: 50px; /* orelha direita */
 }
 
 
@@ -175,4 +206,31 @@ h1 {
 nav {
   text-align: center; /* centraliza os links */
   margin-bottom: 30px; /* espaço entre o menu e o banner */
+}
+
+/* ===== CELULAR ===== */
+
+/* Só vale em telas de até 600px de largura */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 50px;
+        padding: 15px 25px 20px; /* menos espaço nos lados, porque a tela é estreita */
+        border-radius: 60px;
+    }
+
+    /* orelhas menores, para combinar com o título menor */
+    h1::before,
+    h1::after {
+        top: -22px;
+        width: 75px;
+        height: 75px;
+    }
+
+    h1::before {
+        left: 35px;
+    }
+
+    h1::after {
+        right: 35px;
+    }
 }
