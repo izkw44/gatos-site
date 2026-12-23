@@ -14,11 +14,13 @@ nav a {
     font-family: "Fredoka", sans-serif;
     font-weight: 400;
     font-style: normal;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 nav a:hover {
-    color:red;
-    transition: color 0.3s;
+    color:rgb(255, 255, 255);
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 header { 
@@ -33,7 +35,7 @@ h1 {
     text-align: center;
     font-family: 'Sarina', cursive;
     color: rgb(90, 55, 30);
-    text-shadow: 5px 5px 0px rgba(255, 255, 255, 0.7);
+    text-shadow: 5px 5px 0px rgba(255, 253, 253, 0.7);
     font-size: 90px;
     background-color: rgb(235,215,185);
     padding: 20px;
