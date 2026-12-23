@@ -1,5 +1,5 @@
 body {
-    background-color: rgb(169, 134, 233);
+    background-color: rgb(170, 168, 165);
 }
 
 nav a {
@@ -14,5 +14,7 @@ nav a:hover {
 
 header { 
     height: 300px;
-    background-color: gray;
+    background-image:url("images/gato.jpg.jpg");
+    background-size: cover;
+    background-position: center;
 }
