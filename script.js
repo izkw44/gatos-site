@@ -3,9 +3,17 @@ let atual = 0;
 const banner = document.querySelector("header");
 const anterior = document.querySelector("#anterior");
 const proximo = document.querySelector("#proximo");
+
 function mostrar() {
-    banner.style.backgroundImage = `url(${fotos[atual]})`;}
-    proximo.addEventListener("click", () => {
-        atual = (atual + 1) % fotos.length;
-        mostrar();
-    }
+    banner.style.backgroundImage = `url(${fotos[atual]})`;
+}
+
+proximo.addEventListener("click", () => {
+    atual = (atual + 1) % fotos.length;
+    mostrar();
+});
+
+anterior.addEventListener("click", () => {
+    atual = (atual - 1 + fotos.length) % fotos.length;
+    mostrar();
+});
