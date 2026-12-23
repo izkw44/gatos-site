@@ -31,10 +31,11 @@
 
     <!-- <nav>: área de navegação, ou seja, o menu. -->
     <nav>
-        <!-- <a> é um link, e href é o destino dele. "#" é um destino provisório: ainda não leva a outra página. -->
+        <!-- <a> é um link, e href é o destino dele.
+             "#" leva ao topo, e "#racas" rola a página até o elemento com id="racas". -->
         <a href="#">Início</a>
-        <a href="#">Raça</a>
-        <a href="#">Sobre</a>
+        <a href="#racas">Raça</a>
+        <a href="#sobre">Sobre</a>
     </nav>
 
     <!-- <header>: aqui é o banner do carrossel.
@@ -55,13 +56,68 @@
     </header>
 
     <!-- <main>: o conteúdo principal da página. -->
-    <main>gatos</main>
+    <main>
+        <!-- <section>: uma parte da página com um assunto próprio.
+             Os textos e fotos vêm vazios: quem preenche é o racas.js. -->
+        <section id="racas">
+            <h2>Conheça as raças</h2>
+
+            <!-- O gato em destaque. class pode se repetir na página, e id não. -->
+            <div class="destaque">
+                <!-- <figure> é uma foto com legenda, e <figcaption> é a legenda. -->
+                <figure class="polaroid">
+                    <img id="raca-foto" alt="">
+                    <!-- target="_blank" abre o link em outra aba, sem fechar o nosso site. -->
+                    <figcaption><a id="raca-credito" target="_blank" rel="noopener"></a></figcaption>
+                </figure>
+                <div class="ficha">
+                    <h3 id="raca-nome"></h3>
+                    <p id="raca-origem"></p>
+                    <p id="raca-descricao"></p>
+                    <a id="raca-video" class="botao" target="_blank" rel="noopener">Ver vídeos no YouTube</a>
+                </div>
+            </div>
+
+            <!-- As miniaturas de todas as raças entram aqui pelo racas.js. -->
+            <div id="miniaturas"></div>
+        </section>
+    </main>
+
     <!-- <footer>: o rodapé. -->
-    <footer>contato</footer>
+    <footer>
+        <div id="sobre">
+            <h3>Sobre</h3>
+            <p>O Mundo dos Gatos é um cantinho para conhecer as raças e aprender mais sobre elas.</p>
+        </div>
+
+        <!-- DADOS DE TESTE: trocar pelos contatos verdadeiros da cliente. -->
+        <div>
+            <h3>Contato</h3>
+            <p>Nome de Teste</p>
+            <p>(00) 00000-0000</p>
+            <p>contato@exemplo.com</p>
+        </div>
+
+        <!-- <form> é um formulário. Ao enviar, ele abre o endereço do action
+             e leva junto cada campo que tem name. Aqui, abre a busca do Google Maps. -->
+        <form action="https://www.google.com/maps/search/" target="_blank">
+            <h3>Veterinários perto de você</h3>
+            <!-- Campo escondido que o Google Maps pede para a busca funcionar. -->
+            <input type="hidden" name="api" value="1">
+            <!-- <select> é uma lista de opções. required impede enviar sem escolher. -->
+            <label for="estado">Escolha o estado:</label>
+            <select id="estado" name="query" required>
+                <option value="">Selecione</option>
+            </select>
+            <button class="botao">Buscar no Google Maps</button>
+        </form>
+    </footer>
 
     <!-- Liga o JavaScript. Fica no final porque o script procura os botões:
          eles precisam já existir na página quando ele rodar. -->
     <script src="script.js"></script>
+    <!-- Este cuida das raças e dos veterinários. -->
+    <script src="racas.js"></script>
 </body>
 
 </html>

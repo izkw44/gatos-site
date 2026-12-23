@@ -208,6 +208,192 @@ nav {
   margin-bottom: 30px; /* espaço entre o menu e o banner */
 }
 
+/* Faz a página deslizar até a parte clicada no menu, em vez de pular */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ===== RAÇAS ===== */
+
+#racas {
+    max-width: 1000px; /* não deixa a parte ficar larga demais em telas grandes */
+    margin: 70px auto; /* 70px em cima e embaixo, centralizada nos lados */
+    font-family: "Fredoka", sans-serif;
+    color: rgb(90, 55, 30);
+}
+
+h2 {
+    text-align: center;
+    font-family: "Sarina", cursive;
+    font-weight: normal;
+    font-size: 45px;
+    margin: 0 0 35px;
+}
+
+/* Foto e texto lado a lado */
+.destaque {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* espaço entre a foto e o texto */
+}
+
+/* Moldura branca com a borda de baixo maior, como uma foto polaroid */
+.polaroid {
+    margin: 0;
+    padding: 15px 15px 12px;
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.35);
+    transform: rotate(-3deg); /* levemente torta, como colada na parede */
+}
+
+.polaroid img {
+    display: block; /* tira um espacinho que sobra embaixo da imagem */
+    width: 340px;
+    max-width: 100%; /* em tela estreita, encolhe junto */
+    height: 360px;
+    object-fit: cover;
+    object-position: top; /* se precisar cortar, mantém a parte de cima, onde fica o rosto */
+}
+
+.polaroid figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.polaroid a {
+    color: rgb(120, 90, 65);
+}
+
+.ficha {
+    max-width: 420px;
+    padding: 30px;
+    background-color: rgb(235, 215, 185);
+    border-radius: 30px;
+    font-size: 20px;
+}
+
+.ficha h3 {
+    margin: 0;
+    font-size: 36px;
+}
+
+/* Visual de botão. Serve tanto para o link do YouTube quanto para o botão do rodapé */
+.botao {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background-color: rgb(90, 55, 30);
+    color: white;
+    font-family: "Fredoka", sans-serif;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.botao:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#miniaturas {
+    display: flex;
+    flex-wrap: wrap; /* o que não couber na linha desce para a próxima */
+    justify-content: center;
+    gap: 18px;
+    margin-top: 45px;
+}
+
+#miniaturas button {
+    width: 140px;
+    padding: 8px 8px 10px;
+    border: none;
+    background-color: white;
+    color: rgb(90, 55, 30);
+    font-family: "Fredoka", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(90, 55, 30, 0.3);
+    transform: rotate(2deg);
+    transition: all 0.3s ease;
+}
+
+/* nth-child(even) = as de posição par. Elas entortam para o outro lado */
+#miniaturas button:nth-child(even) {
+    transform: rotate(-2deg);
+}
+
+/* Mouse em cima ou escolhida: endireita e cresce um pouco */
+#miniaturas button:hover,
+#miniaturas .escolhida {
+    transform: scale(1.08);
+}
+
+#miniaturas .escolhida {
+    background-color: rgb(90, 55, 30);
+    color: white;
+}
+
+#miniaturas img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    margin-bottom: 8px;
+    object-fit: cover;
+    object-position: top;
+}
+
+
+/* ===== RODAPÉ ===== */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* espalha as três colunas */
+    gap: 30px;
+    padding: 35px;
+    background-color: rgb(90, 55, 30);
+    color: rgb(245, 235, 220);
+    border-radius: 30px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 18px;
+}
+
+footer > * {
+    flex: 1 1 240px; /* cada coluna divide o espaço, e desce de linha se ficar com menos de 240px */
+}
+
+footer h3 {
+    margin: 0 0 15px;
+    font-size: 24px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer select {
+    display: block;
+    width: 100%;
+    margin: 8px 0 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit; /* usa a mesma fonte do rodapé */
+    font-size: 18px;
+}
+
+/* No fundo marrom, o botão precisa ser claro para aparecer */
+footer .botao {
+    background-color: rgb(235, 215, 185);
+    color: rgb(90, 55, 30);
+}
+
+
 /* ===== CELULAR ===== */
 
 /* Só vale em telas de até 600px de largura */
@@ -232,5 +418,28 @@ nav {
 
     h1::after {
         right: 35px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    /* um embaixo do outro, em vez de lado a lado */
+    .destaque {
+        flex-direction: column;
+    }
+
+    .polaroid img {
+        width: 270px;
+        height: 290px;
+    }
+
+    #miniaturas button {
+        width: 100px;
+        font-size: 14px;
+    }
+
+    #miniaturas img {
+        height: 80px;
     }
 }
