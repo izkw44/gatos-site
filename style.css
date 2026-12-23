@@ -11,3 +11,8 @@ nav a:hover {
     color:red;
     transition: color 0.3s;
 }
+
+header { 
+    height: 300px;
+    background-color: gray;
+}
