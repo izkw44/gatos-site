@@ -1,5 +1,5 @@
 // Este arquivo cuida de duas partes da página:
-// o mural de raças e a busca de veterinários do rodapé.
+// a lista de raças e a busca de veterinários do rodapé.
 
 
 // ===== 1. DADOS DAS RAÇAS =====
@@ -82,41 +82,45 @@ if (racas[0].nome === localStorage.getItem("ultimaRaca")) {
 localStorage.setItem("ultimaRaca", racas[0].nome); // guarda para a próxima vez
 
 
-// ===== 3. MOSTRANDO O GATO EM DESTAQUE =====
+// ===== 3. COLOCANDO AS RAÇAS NA PÁGINA =====
 
-const miniaturas = document.querySelector("#miniaturas");
+const lista = document.querySelector("#lista-racas");
+const molde = document.querySelector("#molde-raca");
 
-// Recebe uma raça e preenche o destaque com os dados dela.
-function mostrarRaca(raca) {
-    document.querySelector("#raca-foto").src = raca.foto;
-    document.querySelector("#raca-foto").alt = "Gato da raça " + raca.nome;
-    // textContent troca o texto de um elemento.
-    document.querySelector("#raca-nome").textContent = raca.nome;
-    document.querySelector("#raca-origem").textContent = "Origem: " + raca.origem;
-    document.querySelector("#raca-descricao").textContent = raca.descricao;
-    document.querySelector("#raca-video").href = raca.video;
-    document.querySelector("#raca-credito").textContent = "Foto: " + raca.credito;
-    document.querySelector("#raca-credito").href = raca.fonte;
-
-    // Marca só a miniatura do gato que está em destaque.
-    // toggle(classe, condição) coloca a classe se a condição for verdadeira, e tira se for falsa.
-    [...miniaturas.children].forEach((botao, i) => {
-        botao.classList.toggle("escolhida", racas[i] === raca);
-    });
-}
-
-// Cria uma miniatura para cada raça. Clicou, ela vai para o destaque.
 racas.forEach((raca) => {
-    const botao = document.createElement("button");
-    const img = document.createElement("img");
-    img.src = raca.foto;
-    img.alt = ""; // vazio porque o nome já está escrito logo abaixo
-    botao.append(img, raca.nome); // coloca a foto e o nome dentro do botão
-    botao.addEventListener("click", () => mostrarRaca(raca));
-    miniaturas.append(botao);
+    // cloneNode(true) faz uma cópia do molde com tudo o que tem dentro.
+    const copia = molde.content.cloneNode(true);
+
+    // Procura cada espaço vazio DENTRO da cópia e preenche com os dados da raça.
+    const foto = copia.querySelector(".raca-foto");
+    foto.loading = "lazy"; // só baixa a foto quando a pessoa rola até perto dela
+    foto.src = raca.foto;
+    foto.alt = "Gato da raça " + raca.nome;
+
+    // textContent troca o texto de um elemento.
+    copia.querySelector(".raca-nome").textContent = raca.nome;
+    copia.querySelector(".raca-origem").textContent = "Origem: " + raca.origem;
+    copia.querySelector(".raca-descricao").textContent = raca.descricao;
+    copia.querySelector(".raca-video").href = raca.video;
+    copia.querySelector(".raca-credito").textContent = "Foto: " + raca.credito;
+    copia.querySelector(".raca-credito").href = raca.fonte;
+
+    lista.append(copia); // coloca a cópia pronta na página
 });
 
-mostrarRaca(racas[0]); // começa com o primeiro da lista embaralhada
+// O IntersectionObserver avisa quando um elemento entra na tela.
+// Aí colocamos a classe "visivel", e o CSS faz a raça surgir com uma animação.
+const observador = new IntersectionObserver((avisos) => {
+    avisos.forEach((aviso) => {
+        if (aviso.isIntersecting) { // isIntersecting = está aparecendo na tela
+            aviso.target.classList.add("visivel");
+            observador.unobserve(aviso.target); // já apareceu, não precisa mais vigiar
+        }
+    });
+}, { threshold: 0.2 }); // 0.2 = espera aparecer 20% da raça
+
+// querySelectorAll pega TODOS os elementos com a classe, e não só o primeiro.
+document.querySelectorAll(".raca").forEach((raca) => observador.observe(raca));
 
 
 // ===== 4. VETERINÁRIOS POR ESTADO =====

@@ -217,67 +217,163 @@ html {
 /* ===== RAÇAS ===== */
 
 #racas {
-    max-width: 1000px; /* não deixa a parte ficar larga demais em telas grandes */
-    margin: 70px auto; /* 70px em cima e embaixo, centralizada nos lados */
+    max-width: 1100px; /* não deixa a parte ficar larga demais em telas grandes */
+    margin: 0 auto 90px;
+    padding-top: 170px; /* espaço em cima, para o gatinho da placa caber */
     font-family: "Fredoka", sans-serif;
     color: rgb(90, 55, 30);
 }
 
+/* Placa do título: marrom escura com letra clara, o contrário do título principal */
 h2 {
+    position: relative; /* referência para posicionar o gatinho */
+    width: fit-content;
+    margin: 0 auto 90px;
+    padding: 18px 60px 26px;
+    background-color: rgb(90, 55, 30);
+    color: rgb(245, 235, 220);
+    border-radius: 40px;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.35);
     text-align: center;
     font-family: "Sarina", cursive;
     font-weight: normal;
-    font-size: 45px;
-    margin: 0 0 35px;
+    font-size: 50px;
 }
 
-/* Foto e texto lado a lado */
-.destaque {
+/* O gatinho espiando por cima da placa */
+h2::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 16px); /* fica em cima da placa, com as patinhas 16px para dentro */
+    left: 50%; /* começa no meio... */
+    margin-left: -80px; /* ...e volta metade da largura dele, para centralizar */
+    width: 160px;
+    height: 104px;
+    background-image: url("images/gato-espiando.svg");
+}
+
+/* Cada raça ocupa um espaço grande, com foto e texto lado a lado */
+.raca {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 40px; /* espaço entre a foto e o texto */
+    flex-wrap: wrap; /* deixa as patinhas descerem para a linha de baixo */
+    /* começa invisível e um pouco abaixo, esperando a classe "visivel" */
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s ease;
 }
 
-/* Moldura branca com a borda de baixo maior, como uma foto polaroid */
-.polaroid {
-    margin: 0;
-    padding: 15px 15px 12px;
-    background-color: white;
-    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.35);
-    transform: rotate(-3deg); /* levemente torta, como colada na parede */
+/* O racas.js coloca esta classe quando a raça aparece na tela */
+.raca.visivel {
+    opacity: 1;
+    transform: none;
 }
 
-.polaroid img {
+/* nth-child(even) = as de posição par. Elas invertem: foto na direita, texto na esquerda */
+.raca:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Patinhas entre uma raça e outra. :not(:last-child) = todas menos a última */
+.raca:not(:last-child)::after {
+    content: "";
+    flex-basis: 100%; /* ocupa a linha inteira */
+    height: 180px;
+    margin: 40px 0;
+    background: url("images/pegadas.svg") center no-repeat;
+}
+
+/* Nas pares, espelha o rastro para ele andar para o outro lado */
+.raca:nth-child(even)::after {
+    transform: scaleX(-1);
+}
+
+/* Moldura da foto, com orelhas de gato como as do título */
+.moldura {
+    position: relative;
+    z-index: 0; /* mantém as orelhas atrás da foto, mas na frente do fundo da página */
+    margin: 40px 0 0;
+    padding: 16px 16px 12px;
+    background-color: rgb(200, 174, 140);
+    border-radius: 45px;
+    filter: drop-shadow(0 8px 12px rgba(90, 55, 30, 0.35));
+}
+
+.moldura::before,
+.moldura::after {
+    content: "";
+    position: absolute;
+    top: -26px;
+    width: 100px;
+    height: 100px;
+    background-color: rgb(200, 174, 140);
+    border-radius: 16px;
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.moldura::before {
+    left: 40px;
+}
+
+.moldura::after {
+    right: 40px;
+}
+
+.moldura img {
     display: block; /* tira um espacinho que sobra embaixo da imagem */
-    width: 340px;
+    width: 460px;
     max-width: 100%; /* em tela estreita, encolhe junto */
-    height: 360px;
+    height: 480px;
     object-fit: cover;
     object-position: top; /* se precisar cortar, mantém a parte de cima, onde fica o rosto */
+    border-radius: 32px;
 }
 
-.polaroid figcaption {
-    margin-top: 10px;
+.moldura figcaption {
+    margin-top: 8px;
     text-align: center;
     font-size: 13px;
 }
 
-.polaroid a {
-    color: rgb(120, 90, 65);
+.moldura a {
+    color: rgb(90, 55, 30);
 }
 
+/* Quadro do texto. Ele entra um pouco por cima da foto, como em uma revista */
 .ficha {
-    max-width: 420px;
-    padding: 30px;
-    background-color: rgb(235, 215, 185);
-    border-radius: 30px;
-    font-size: 20px;
+    position: relative;
+    z-index: 1; /* fica na frente da foto */
+    width: 420px;
+    margin-left: -50px; /* negativo = puxa para cima da foto */
+    padding: 40px;
+    background-color: rgb(250, 243, 230);
+    border-radius: 35px;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.3);
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+/* Nas pares o texto está do outro lado, então puxa pela direita */
+.raca:nth-child(even) .ficha {
+    margin-left: 0;
+    margin-right: -50px;
 }
 
 .ficha h3 {
     margin: 0;
-    font-size: 36px;
+    font-size: 44px;
+    line-height: 1.1;
+}
+
+/* Quem configurou o aparelho para ter menos movimento vê tudo parado */
+@media (prefers-reduced-motion: reduce) {
+    .raca {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* Visual de botão. Serve tanto para o link do YouTube quanto para o botão do rodapé */
@@ -300,51 +396,74 @@ h2 {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-#miniaturas {
-    display: flex;
-    flex-wrap: wrap; /* o que não couber na linha desce para a próxima */
-    justify-content: center;
-    gap: 18px;
-    margin-top: 45px;
-}
 
-#miniaturas button {
-    width: 140px;
-    padding: 8px 8px 10px;
-    border: none;
-    background-color: white;
-    color: rgb(90, 55, 30);
+/* ===== MOSTRE SEU GATO ===== */
+
+#seu-gato {
+    max-width: 640px;
+    margin: 0 auto 90px;
+    padding-top: 100px; /* espaço para o gatinho da placa */
     font-family: "Fredoka", sans-serif;
-    font-size: 16px;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(90, 55, 30, 0.3);
-    transform: rotate(2deg);
-    transition: all 0.3s ease;
+    color: rgb(90, 55, 30);
 }
 
-/* nth-child(even) = as de posição par. Elas entortam para o outro lado */
-#miniaturas button:nth-child(even) {
-    transform: rotate(-2deg);
+/* A placa fica encostada no formulário, como a tampa de um cartão */
+#seu-gato h2 {
+    margin-bottom: -40px; /* negativo = o formulário sobe para baixo da placa */
+    z-index: 1; /* a placa fica na frente */
 }
 
-/* Mouse em cima ou escolhida: endireita e cresce um pouco */
-#miniaturas button:hover,
-#miniaturas .escolhida {
-    transform: scale(1.08);
+#form-gato {
+    padding: 75px 45px 45px;
+    background-color: rgb(250, 243, 230);
+    border-radius: 35px;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.3);
+    font-size: 19px;
 }
 
-#miniaturas .escolhida {
-    background-color: rgb(90, 55, 30);
-    color: white;
+#form-gato p {
+    margin: 0 0 20px;
+    text-align: center;
 }
 
-#miniaturas img {
-    display: block;
+#form-gato label {
+    display: block; /* cada nome de campo fica na própria linha */
+    margin-bottom: 6px;
+}
+
+#form-gato input,
+#form-gato textarea {
+    box-sizing: border-box; /* a largura de 100% já inclui o padding e a borda */
     width: 100%;
-    height: 110px;
-    margin-bottom: 8px;
-    object-fit: cover;
-    object-position: top;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 2px solid rgb(200, 174, 140);
+    border-radius: 15px;
+    background-color: white;
+    color: inherit; /* usa a mesma cor do texto em volta */
+    font-family: inherit;
+    font-size: 18px;
+    resize: vertical; /* o campo grande só pode ser esticado para baixo */
+}
+
+/* :focus = o campo onde a pessoa está digitando */
+#form-gato input:focus,
+#form-gato textarea:focus {
+    outline: none;
+    border-color: rgb(90, 55, 30);
+}
+
+#form-gato .aviso {
+    padding: 14px;
+    background-color: rgb(235, 215, 185);
+    border-radius: 15px;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap; /* no celular, um botão desce para baixo do outro */
+    justify-content: center;
+    gap: 15px;
 }
 
 
@@ -394,6 +513,32 @@ footer .botao {
 }
 
 
+/* ===== TABLET E CELULAR ===== */
+
+/* Até 900px, foto e texto não cabem lado a lado */
+@media (max-width: 900px) {
+    /* um embaixo do outro, em vez de lado a lado */
+    .raca,
+    .raca:nth-child(even) {
+        flex-direction: column;
+    }
+
+    /* na coluna, flex-basis viraria altura, então volta ao normal */
+    .raca:not(:last-child)::after {
+        flex-basis: auto;
+        width: 100%;
+        height: 120px;
+        background-size: contain;
+    }
+
+    /* o texto fica logo abaixo da foto, sem cobrir o crédito dela */
+    .ficha,
+    .raca:nth-child(even) .ficha {
+        margin: 15px 0 0;
+    }
+}
+
+
 /* ===== CELULAR ===== */
 
 /* Só vale em telas de até 600px de largura */
@@ -421,25 +566,27 @@ footer .botao {
     }
 
     h2 {
+        padding: 14px 28px 20px;
+        font-size: 32px;
+    }
+
+    .moldura img {
+        width: 300px;
+        height: 340px;
+    }
+
+    .ficha {
+        box-sizing: border-box; /* a largura passa a incluir o padding */
+        width: 92%;
+        padding: 28px;
+        font-size: 18px;
+    }
+
+    .ficha h3 {
         font-size: 34px;
     }
 
-    /* um embaixo do outro, em vez de lado a lado */
-    .destaque {
-        flex-direction: column;
-    }
-
-    .polaroid img {
-        width: 270px;
-        height: 290px;
-    }
-
-    #miniaturas button {
-        width: 100px;
-        font-size: 14px;
-    }
-
-    #miniaturas img {
-        height: 80px;
+    #form-gato {
+        padding: 65px 22px 30px;
     }
 }

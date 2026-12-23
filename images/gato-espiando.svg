@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="104" viewBox="0 0 160 104">
+    <!-- Gatinho espiando por cima da placa do título "Conheça as raças".
+         A cabeça termina reta embaixo (y = 88), e é aí que começa a placa. -->
+    <g fill="rgb(214, 180, 135)" stroke="rgb(90, 55, 30)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- cabeça com as duas orelhas -->
+        <path d="M32 88 Q26 62 34 44 L32 10 Q48 16 60 28 Q80 23 100 28 Q112 16 128 10 L126 44 Q134 62 128 88Z"/>
+        <!-- listras da testa -->
+        <path d="M70 30 L72 42 M80 28 L80 44 M90 30 L88 42" fill="none"/>
+        <!-- patinhas segurando a placa -->
+        <ellipse cx="30" cy="89" rx="15" ry="12"/>
+        <ellipse cx="130" cy="89" rx="15" ry="12"/>
+        <path d="M25 93 L25 99 M35 93 L35 99 M125 93 L125 99 M135 93 L135 99" fill="none" stroke-width="3"/>
+    </g>
+    <!-- olhos, com um brilho branco em cada um -->
+    <g fill="rgb(90, 55, 30)">
+        <ellipse cx="60" cy="62" rx="7" ry="9"/>
+        <ellipse cx="100" cy="62" rx="7" ry="9"/>
+        <path d="M75 72 L85 72 L80 78Z"/>
+    </g>
+    <circle cx="63" cy="58" r="2.5" fill="white"/>
+    <circle cx="103" cy="58" r="2.5" fill="white"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180">
+    <!-- Rastro de patinhas que liga uma raça à outra. -->
+    <defs>
+        <!-- uma patinha: a almofada e quatro dedos -->
+        <g id="pata">
+            <path d="M0 0 C11 0 18 11 14 18 C11 24 5 20 0 20 C-5 20 -11 24 -14 18 C-18 11 -11 0 0 0Z"/>
+            <ellipse cx="-17" cy="-2" rx="5" ry="7" transform="rotate(-25 -17 -2)"/>
+            <ellipse cx="-6" cy="-12" rx="5" ry="7"/>
+            <ellipse cx="6" cy="-12" rx="5" ry="7"/>
+            <ellipse cx="17" cy="-2" rx="5" ry="7" transform="rotate(25 17 -2)"/>
+        </g>
+    </defs>
+    <!-- As cinco andam da esquerda para a direita, descendo. -->
+    <g fill="rgb(150, 105, 65)">
+        <use href="#pata" transform="translate(40 35) rotate(110)"/>
+        <use href="#pata" transform="translate(120 85) rotate(110)"/>
+        <use href="#pata" transform="translate(205 65) rotate(110)"/>
+        <use href="#pata" transform="translate(285 118) rotate(110)"/>
+        <use href="#pata" transform="translate(370 105) rotate(110)"/>
+    </g>
+</svg>

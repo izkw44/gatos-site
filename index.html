@@ -58,28 +58,61 @@
     <!-- <main>: o conteúdo principal da página. -->
     <main>
         <!-- <section>: uma parte da página com um assunto próprio.
-             Os textos e fotos vêm vazios: quem preenche é o racas.js. -->
+             Quem coloca as raças aqui dentro é o racas.js. -->
         <section id="racas">
             <h2>Conheça as raças</h2>
 
-            <!-- O gato em destaque. class pode se repetir na página, e id não. -->
-            <div class="destaque">
-                <!-- <figure> é uma foto com legenda, e <figcaption> é a legenda. -->
-                <figure class="polaroid">
-                    <img id="raca-foto" alt="">
-                    <!-- target="_blank" abre o link em outra aba, sem fechar o nosso site. -->
-                    <figcaption><a id="raca-credito" target="_blank" rel="noopener"></a></figcaption>
-                </figure>
-                <div class="ficha">
-                    <h3 id="raca-nome"></h3>
-                    <p id="raca-origem"></p>
-                    <p id="raca-descricao"></p>
-                    <a id="raca-video" class="botao" target="_blank" rel="noopener">Ver vídeos no YouTube</a>
-                </div>
-            </div>
+            <!-- As raças entram aqui, uma embaixo da outra. -->
+            <div id="lista-racas"></div>
 
-            <!-- As miniaturas de todas as raças entram aqui pelo racas.js. -->
-            <div id="miniaturas"></div>
+            <!-- <template> é um molde: ele não aparece na página.
+                 O racas.js faz uma cópia dele para cada raça e preenche os espaços vazios.
+                 Usamos class em vez de id porque o molde se repete, e id não pode repetir. -->
+            <template id="molde-raca">
+                <article class="raca">
+                    <!-- <figure> é uma foto com legenda, e <figcaption> é a legenda. -->
+                    <figure class="moldura">
+                        <img class="raca-foto" alt="">
+                        <!-- target="_blank" abre o link em outra aba, sem fechar o nosso site. -->
+                        <figcaption><a class="raca-credito" target="_blank" rel="noopener"></a></figcaption>
+                    </figure>
+                    <div class="ficha">
+                        <h3 class="raca-nome"></h3>
+                        <p class="raca-origem"></p>
+                        <p class="raca-descricao"></p>
+                        <a class="raca-video botao" target="_blank" rel="noopener">Ver vídeos no YouTube</a>
+                    </div>
+                </article>
+            </template>
+        </section>
+
+        <!-- Parte para a pessoa mandar foto ou vídeo do gato dela. -->
+        <section id="seu-gato">
+            <h2>Mostre seu gato</h2>
+
+            <!-- O contato.js cuida do envio deste formulário. -->
+            <form id="form-gato">
+                <p>Mande uma foto ou um vídeo do seu gatinho para a gente!</p>
+
+                <!-- <label> é o nome do campo. O for liga ele ao campo que tem o mesmo id. -->
+                <label for="nome">Seu nome</label>
+                <input id="nome" name="nome" autocomplete="name" required>
+
+                <label for="gato">Nome do gato</label>
+                <input id="gato" name="gato" required>
+
+                <!-- <textarea> é um campo de texto com várias linhas. -->
+                <label for="recado">Conte um pouco sobre ele (opcional)</label>
+                <textarea id="recado" name="recado" rows="4"></textarea>
+
+                <p class="aviso">A mensagem abre pronta. Aí é só <strong>anexar a foto ou o vídeo</strong> e enviar.</p>
+
+                <!-- Dois botões de envio: o value diz ao contato.js qual foi clicado. -->
+                <div class="botoes">
+                    <button class="botao" value="whatsapp">Enviar pelo WhatsApp</button>
+                    <button class="botao" value="email">Enviar por e-mail</button>
+                </div>
+            </form>
         </section>
     </main>
 
@@ -118,6 +151,8 @@
     <script src="script.js"></script>
     <!-- Este cuida das raças e dos veterinários. -->
     <script src="racas.js"></script>
+    <!-- E este cuida do envio de fotos e vídeos. -->
+    <script src="contato.js"></script>
 </body>
 
 </html>
