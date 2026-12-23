@@ -15,6 +15,10 @@
 body {
     /* rgb = quantidade de vermelho, verde e azul, de 0 a 255 cada. Aqui dá um creme. */
     background-color: rgb(245, 235, 220);
+    /* Coloca os doodles por cima da cor. O arquivo é um quadrado pequeno,
+       e o navegador repete ele sozinho até cobrir a página inteira. */
+    background-image: url("images/fundo-gatos.svg");
+    background-size: 460px; /* tamanho de cada quadrado: menor = desenhos menores e mais juntos */
 }
 
 

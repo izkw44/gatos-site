@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+    <!-- Este desenho é um "azulejo": o CSS repete ele lado a lado até cobrir a página.
+         Nenhum desenho encosta na borda, por isso a emenda não aparece. -->
+
+    <!-- Variáveis de cor: mudou aqui, muda em todos os desenhos que usam var(...). -->
+    <style>
+        svg { --linha: #d3b48c; --rosto: #f5ebdc; --bochecha: none; --caixa: #c4a075; }
+    </style>
+
+    <!-- <defs> guarda os desenhos sem mostrar. Cada <g> é um grupo com nome (id),
+         e o ponto 0,0 é o centro do desenho.
+         currentColor = a cor escolhida no "color" de cada <use>, lá embaixo. -->
+    <defs>
+        <!-- Gato sentado, olhando para frente -->
+        <g id="sentado">
+            <path d="M24 30 Q48 30 42 6" stroke-width="12"/><path d="M24 30 Q48 30 42 6" stroke="currentColor" stroke-width="7"/>
+            <path d="M-20 0 Q-32 36 -20 38 L20 38 Q32 36 20 0Z" fill="currentColor"/>
+            <path d="M-7 38 L-7 28 M7 38 L7 28" stroke="var(--rosto)"/>
+            <g transform="translate(0 -8)">
+                <path d="M-23 -8 L-22 -31 Q-14 -28 -7 -20 L7 -20 Q14 -28 22 -31 L23 -8Z" fill="currentColor"/>
+                <ellipse rx="26" ry="21" fill="currentColor"/>
+                <path d="M-8 -19 L-7 -12 M0 -20 L0 -11 M8 -19 L7 -12" stroke="var(--rosto)"/>
+                <circle cx="-10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><circle cx="10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><path d="M0 5 Q-3 10 -7 7 M0 5 Q3 10 7 7" stroke="var(--rosto)"/>
+                <ellipse cx="-17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+                <ellipse cx="17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+            </g>
+        </g>
+        <!-- Gato enrolado, dormindo -->
+        <g id="dormindo">
+            <path d="M-30 24 Q-34 -22 8 -22 Q46 -20 44 10 Q42 24 28 24Z" fill="currentColor"/>
+            <path d="M38 18 Q22 30 4 22" stroke-width="12"/><path d="M38 18 Q22 30 4 22" stroke="currentColor" stroke-width="7"/>
+            <g transform="translate(-20 5)">
+                <path d="M-23 -8 L-22 -31 Q-14 -28 -7 -20 L7 -20 Q14 -28 22 -31 L23 -8Z" fill="currentColor"/>
+                <ellipse rx="26" ry="21" fill="currentColor"/>
+                <path d="M-8 -19 L-7 -12 M0 -20 L0 -11 M8 -19 L7 -12" stroke="var(--rosto)"/>
+                <path d="M-15 0 Q-10 5 -6 0 M6 0 Q10 5 15 0" stroke="var(--rosto)"/><path d="M0 5 Q-3 10 -7 7 M0 5 Q3 10 7 7" stroke="var(--rosto)"/>
+                <ellipse cx="-17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+                <ellipse cx="17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+            </g>
+            <path d="M14 -34 L22 -34 L14 -26 L22 -26 M28 -46 L38 -46 L28 -36 L38 -36"/>
+        </g>
+        <!-- Gato dentro da caixa -->
+        <g id="na-caixa">
+            <g transform="translate(0 -8)">
+                <path d="M-23 -8 L-22 -31 Q-14 -28 -7 -20 L7 -20 Q14 -28 22 -31 L23 -8Z" fill="currentColor"/>
+                <ellipse rx="26" ry="21" fill="currentColor"/>
+                <path d="M-8 -19 L-7 -12 M0 -20 L0 -11 M8 -19 L7 -12" stroke="var(--rosto)"/>
+                <circle cx="-10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><circle cx="10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><path d="M0 5 Q-3 10 -7 7 M0 5 Q3 10 7 7" stroke="var(--rosto)"/>
+                <ellipse cx="-17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+                <ellipse cx="17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+            </g>
+            <path d="M-32 8 L32 8 L28 38 L-28 38Z M-32 8 L-42 18 M32 8 L42 18" fill="var(--caixa)"/>
+            <ellipse cx="-13" cy="9" rx="6" ry="5" fill="currentColor"/>
+            <ellipse cx="13" cy="9" rx="6" ry="5" fill="currentColor"/>
+        </g>
+        <!-- Gato andando -->
+        <g id="andando">
+            <path d="M36 2 Q54 -6 46 -30" stroke-width="12"/><path d="M36 2 Q54 -6 46 -30" stroke="currentColor" stroke-width="7"/>
+            <path d="M-14 -10 L26 -10 Q42 -8 42 8 L42 32 L32 32 L30 20 L6 20 L5 32 L-5 32 L-8 20 L-14 32 L-22 32 L-24 4Z" fill="currentColor"/>
+            <g transform="translate(-20 -8)">
+                <path d="M-23 -8 L-22 -31 Q-14 -28 -7 -20 L7 -20 Q14 -28 22 -31 L23 -8Z" fill="currentColor"/>
+                <ellipse rx="26" ry="21" fill="currentColor"/>
+                <path d="M-8 -19 L-7 -12 M0 -20 L0 -11 M8 -19 L7 -12" stroke="var(--rosto)"/>
+                <circle cx="-10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><circle cx="10" cy="0" r="2.8" fill="var(--rosto)" stroke="none"/><path d="M0 5 Q-3 10 -7 7 M0 5 Q3 10 7 7" stroke="var(--rosto)"/>
+                <ellipse cx="-17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+                <ellipse cx="17" cy="7" rx="4" ry="2.5" fill="var(--bochecha)" stroke="none"/>
+            </g>
+        </g>
+        <!-- Patinha: uma almofada grande e quatro dedos -->
+        <g id="patinha" fill="currentColor">
+            <path d="M0 0 C11 0 18 11 14 18 C11 24 5 20 0 20 C-5 20 -11 24 -14 18 C-18 11 -11 0 0 0Z"/>
+            <ellipse cx="-17" cy="-2" rx="5" ry="7" transform="rotate(-25 -17 -2)"/>
+            <ellipse cx="-6" cy="-12" rx="5" ry="7"/>
+            <ellipse cx="6" cy="-12" rx="5" ry="7"/>
+            <ellipse cx="17" cy="-2" rx="5" ry="7" transform="rotate(25 17 -2)"/>
+        </g>
+        <!-- Peixinho -->
+        <g id="peixe">
+            <path d="M-24 0 Q-4 -18 18 0 L32 -11 Q28 0 32 11 L18 0 Q-4 18 -24 0Z" fill="currentColor"/>
+            <circle cx="-12" cy="-2" r="2" fill="var(--rosto)" stroke="none"/>
+        </g>
+        <!-- Novelo de lã -->
+        <g id="novelo">
+            <circle r="20" fill="currentColor"/>
+            <path d="M-17 -10 Q4 -8 12 16 M-20 1 Q-4 1 0 20 M-6 -19 Q14 -10 18 8" stroke="var(--rosto)"/>
+            <path d="M14 14 Q28 26 38 17"/>
+        </g>
+        <path id="coracao" d="M0 12 C-19 0 -12 -15 0 -6 C12 -15 19 0 0 12Z" fill="currentColor"/>
+        <path id="estrela" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" fill="currentColor"/>
+    </defs>
+
+    <!-- Vale para todos: cor e grossura da linha.
+         opacity é a força do desenho (0 = invisível, 1 = forte). -->
+    <g fill="none" stroke="var(--linha)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+        <!-- <use> carimba um desenho guardado lá em cima.
+             translate = posição (x y), rotate = inclinação em graus, color = cor dele. -->
+        <use href="#sentado" transform="translate(75 75)" color="#d3b48c"/>
+        <use href="#peixe" transform="translate(185 55) rotate(15)" color="#d3b48c"/>
+        <use href="#na-caixa" transform="translate(300 75)" color="#d3b48c"/>
+        <use href="#coracao" transform="translate(385 45) rotate(15)" color="#d3b48c"/>
+        <use href="#patinha" transform="translate(435 95) rotate(20)" color="#d3b48c"/>
+        <use href="#estrela" transform="translate(40 180)" color="#d3b48c"/>
+        <use href="#dormindo" transform="translate(140 195)" color="#d3b48c"/>
+        <use href="#novelo" transform="translate(265 195)" color="#d3b48c"/>
+        <use href="#andando" transform="translate(385 205)" color="#d3b48c"/>
+        <use href="#patinha" transform="translate(50 300) rotate(-15)" color="#d3b48c"/>
+        <use href="#na-caixa" transform="translate(150 320)" color="#d3b48c"/>
+        <use href="#estrela" transform="translate(235 285)" color="#d3b48c"/>
+        <use href="#sentado" transform="translate(330 320)" color="#d3b48c"/>
+        <use href="#peixe" transform="translate(430 310) rotate(-20)" color="#d3b48c"/>
+        <use href="#andando" transform="translate(85 425)" color="#d3b48c"/>
+        <use href="#coracao" transform="translate(190 410) rotate(-15)" color="#d3b48c"/>
+        <use href="#dormindo" transform="translate(290 430)" color="#d3b48c"/>
+        <use href="#patinha" transform="translate(395 405) rotate(15)" color="#d3b48c"/>
+        <use href="#estrela" transform="translate(445 440)" color="#d3b48c"/>
+    </g>
+</svg>
