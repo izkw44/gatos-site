@@ -1,10 +1,16 @@
 body {
-    background-color: rgb(170, 168, 165);
+    background-color: rgb(245, 235, 220);
 }
 
 nav a {
     text-decoration: none;
     color: black;
+    margin: 015px;
+    font-size: 28px;
+    display:inline-block;
+    padding: 10px 25px;
+    background-color: rgb(200, 174, 140);
+    border-radius: 30px;
 }
 
 nav a:hover {
@@ -17,4 +23,20 @@ header {
     background-image:url("images/gato.jpg.jpg");
     background-size: cover;
     background-position: center;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+    font-family: 'Sarina', cursive;
+    color: rgb(90, 55, 30);
+    text-shadow: 5px 5px 0px rgba(255, 255, 255, 0.7);
+    font-size: 90px;
+    background-color: rgb(235,215,185);
+    padding: 20px;
+    border-radius: 30px;
+}
+
+nav {
+  text-align: center;
 }
