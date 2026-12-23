@@ -1,30 +1,66 @@
 <!DOCTYPE html>
+<!-- A linha acima avisa o navegador que este arquivo usa HTML5, a versão atual do HTML. -->
+
+<!-- HTML é a ESTRUTURA do site: diz o que existe na página (títulos, links, botões).
+     O visual fica no style.css e o comportamento fica no script.js. -->
+
+<!-- <html> envolve a página inteira. lang = idioma do conteúdo ("en" é inglês; para português seria "pt-BR"). -->
 <html lang="en">
+
+<!-- <head>: configurações da página. Quase nada daqui aparece na tela. -->
 <head>
+    <!-- Permite usar acentos e ç sem virar símbolos estranhos. -->
     <meta charset="UTF-8">
+    <!-- Faz a página se ajustar à largura da tela, importante no celular. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Texto que aparece na aba do navegador. -->
     <title>Document</title>
+        <!-- Liga o arquivo de estilos (CSS) a esta página. -->
         <link rel="stylesheet" href="style.css">
+        <!-- Os dois "preconnect" adiantam a conexão com o Google Fonts, para as fontes carregarem mais rápido. -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Baixa as fontes Fredoka (menu) e Sarina (título). -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Sarina&display=swap" rel="stylesheet">
 </head>
 
+<!-- <body>: tudo o que aparece na tela fica aqui dentro. -->
 <body>
+    <!-- <h1>: o título principal. O normal é ter só um por página. -->
     <h1>Mundo dos Gatos</h1>
+
+    <!-- <nav>: área de navegação, ou seja, o menu. -->
     <nav>
+        <!-- <a> é um link, e href é o destino dele. "#" é um destino provisório: ainda não leva a outra página. -->
         <a href="#">inicio</a>
         <a href="#">raça</a>
         <a href="#">sobre</a>
     </nav>
 
+    <!-- <header>: aqui é o banner do carrossel.
+         As fotos não estão escritas aqui: quem cria cada <img> é o script.js. -->
     <header>
-        <button id="anterior">-</button>
-        <button id="proximo">+</button>
+        <!-- id é um nome único. É por ele que o script.js encontra este botão.
+             aria-label é o texto lido por leitores de tela, já que o botão só tem um desenho. -->
+        <button id="anterior" aria-label="Foto anterior">
+            <!-- <svg> é um desenho feito com linhas, que não perde qualidade ao aumentar.
+                 viewBox="0 0 24 24" cria uma folha de 24 por 24 para desenhar.
+                 No <path>, d é o caminho da caneta: M = vai até o ponto, l = risca uma linha a partir dali. -->
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <!-- Mesma ideia, com a seta apontando para a direita. -->
+        <button id="proximo" aria-label="Próxima foto">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
     </header>
+
+    <!-- <main>: o conteúdo principal da página. -->
     <main>gatos</main>
+    <!-- <footer>: o rodapé. -->
     <footer>contato</footer>
 
+    <!-- Liga o JavaScript. Fica no final porque o script procura os botões:
+         eles precisam já existir na página quando ele rodar. -->
     <script src="script.js"></script>
 </body>
 

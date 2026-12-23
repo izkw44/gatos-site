@@ -1,48 +1,174 @@
+/* CSS é o VISUAL do site: cores, tamanhos, posições e animações.
+
+   Toda regra segue este formato:
+       seletor { propriedade: valor; }
+
+   Tipos de seletor usados aqui:
+       nav         -> a tag <nav>
+       nav a       -> todo <a> que está dentro de <nav>
+       .frente     -> elementos com class="frente" (o ponto significa classe)
+       a:hover     -> o <a> enquanto o mouse está em cima dele */
+
+
+/* ===== PÁGINA ===== */
+
 body {
+    /* rgb = quantidade de vermelho, verde e azul, de 0 a 255 cada. Aqui dá um creme. */
     background-color: rgb(245, 235, 220);
 }
 
+
+/* ===== LINKS DO MENU ===== */
+
 nav a {
-    text-decoration: none;
-    color: black;
-    margin: 0 30px;
-    font-size: 28px;
-    display:inline-block;
-    padding: 10px 25px;
+    text-decoration: none; /* tira o sublinhado padrão dos links */
+    color: black; /* cor do texto */
+    margin: 0 30px; /* espaço FORA do link: 0 em cima/embaixo, 30px nos lados */
+    font-size: 28px; /* tamanho da letra */
+    display:inline-block; /* fica lado a lado, mas aceita tamanho e espaçamento de bloco */
+    padding: 10px 25px; /* espaço DENTRO do link, entre o texto e a borda */
     background-color: rgb(200, 174, 140);
-    border-radius: 30px;
-    font-family: "Fredoka", sans-serif;
-    font-weight: 400;
-    font-style: normal;
+    border-radius: 30px; /* arredonda os cantos e dá o formato de pílula */
+    font-family: "Fredoka", sans-serif; /* se a Fredoka não carregar, usa uma sans-serif */
+    font-weight: 400; /* grossura da letra: 400 é normal, 700 é negrito */
+    font-style: normal; /* normal = sem itálico */
+    /* transition faz a mudança ser animada em vez de instantânea.
+       all = anima tudo, 0.4s = duração, cubic-bezier = ritmo da animação (este passa um pouco do ponto e volta). */
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* :hover = só vale enquanto o mouse está em cima */
 nav a:hover {
-    color:rgb(255, 255, 255);
-    transform: scale(1.1);
+    color:rgb(255, 255, 255); /* texto branco */
+    transform: scale(1.1); /* aumenta 10% */
+    /* sombra: 0 para o lado, 4px para baixo, 10px de desfoque.
+       No rgba, o último número é a opacidade: 0 é invisível e 1 é sólido. */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
+
+/* ===== BANNER (CARROSSEL) ===== */
+
 header { 
-    height: 500px;
-    background-image:url("images/gato.jpg");
-    background-size: cover;
-    background-position: center;
+    height: 500px; /* altura do banner */
+    position: relative; /* vira a referência para as fotos com position: absolute */
+    overflow: hidden; /* esconde o que passar para fora do banner */
     border-radius: 20px;
+    /* flex organiza os botões em linha (as fotos ficam de fora, porque são absolute) */
+    display: flex;
+    justify-content: space-between; /* na horizontal: joga um botão para cada ponta */
+    align-items: center; /* na vertical: centraliza */
+    padding: 0 30px; /* distância dos botões até as laterais */
 }
 
+/* Vale para as 5 fotos. O que muda de uma para outra está nas classes logo abaixo. */
+header img {
+    position: absolute; /* sai da fila normal: todas podem ocupar o mesmo lugar, empilhadas */
+    top: 30px; /* distância do topo do banner */
+    left: 25%; /* 25% de cada lado + 50% de largura = centralizada */
+    width: 50%;
+    height: 440px;
+    object-fit: cover; /* preenche o espaço sem esticar a foto, cortando o que sobra */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.6s ease; /* é o que faz a foto deslizar quando troca de classe */
+}
+
+/* As classes abaixo são colocadas pelo script.js, na função mostrar().
+
+   Três coisas criam a profundidade:
+       z-index     -> quem fica na frente (número maior = mais na frente)
+       scale       -> tamanho (0.8 = 80%): longe parece menor
+       brightness  -> brilho (0.75 = 75%): longe parece mais escuro
+
+   translateX empurra para o lado: positivo = direita, negativo = esquerda.
+   A porcentagem é da largura da própria foto. */
+
+header .frente {
+    z-index: 3;
+}
+
+header .direita {
+    z-index: 2;
+    transform: translateX(42%) scale(0.8);
+    filter: brightness(0.75);
+}
+
+header .esquerda {
+    z-index: 2;
+    transform: translateX(-42%) scale(0.8);
+    filter: brightness(0.75);
+}
+
+header .fundo-direita {
+    z-index: 1;
+    transform: translateX(68%) scale(0.6);
+    filter: brightness(0.5);
+}
+
+header .fundo-esquerda {
+    z-index: 1;
+    transform: translateX(-68%) scale(0.6);
+    filter: brightness(0.5);
+}
+
+
+/* ===== BOTÕES DO CARROSSEL ===== */
+
+header button {
+    z-index: 4; /* maior que o das fotos, para o botão ficar por cima e ser clicável */
+    width: 70px;
+    height: 70px;
+    padding: 0; /* tira o espaço interno que o navegador coloca sozinho */
+    /* flex de novo, agora para centralizar a seta dentro do botão */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none; /* tira a borda padrão */
+    border-radius: 50%; /* 50% em algo quadrado vira um círculo */
+    background-color: rgba(245, 235, 220, 0.85); /* creme um pouco transparente */
+    color: rgb(90, 55, 30); /* marrom; a seta usa esta cor (veja o currentColor abaixo) */
+    cursor: pointer; /* o mouse vira a mãozinha */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Com o mouse em cima, as cores se invertem e o botão cresce */
+header button:hover {
+    background-color: rgb(90, 55, 30);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* A seta dentro do botão */
+header button svg {
+    width: 36px;
+    height: 36px;
+    fill: none; /* sem preenchimento, só o contorno */
+    stroke: currentColor; /* cor da linha = a "color" do botão, então muda junto no hover */
+    stroke-width: 3; /* grossura da linha */
+    stroke-linecap: round; /* pontas arredondadas */
+    stroke-linejoin: round; /* dobra da seta arredondada */
+}
+
+
+/* ===== TÍTULO ===== */
+
 h1 {
-    text-align: center;
+    text-align: center; /* centraliza o texto */
     font-family: 'Sarina', cursive;
     color: rgb(90, 55, 30);
-    text-shadow: 5px 5px 0px rgba(255, 253, 253, 0.7);
+    text-shadow: 5px 5px 0px rgba(255, 253, 253, 0.7); /* sombra do texto: 5px à direita, 5px abaixo, sem desfoque */
     font-size: 90px;
     background-color: rgb(235,215,185);
     padding: 20px;
     border-radius: 30px;
 }
 
+
+/* ===== ÁREA DO MENU ===== */
+
 nav {
-  text-align: center;
-  margin-bottom: 30px;
+  text-align: center; /* centraliza os links */
+  margin-bottom: 30px; /* espaço entre o menu e o banner */
 }
