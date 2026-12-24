@@ -4,65 +4,10 @@
 
 // ===== 1. DADOS DAS RAÇAS =====
 
-// Cada { } é um objeto: um conjunto de informações sobre uma coisa só, no formato nome: valor.
-// Para trocar um texto, foto ou link do site, é só mexer aqui.
-// "credito" e "fonte" dizem quem tirou a foto e de onde ela veio (a licença da foto exige isso).
-const racas = [
-    {
-        nome: "Siamês",
-        origem: "Tailândia",
-        descricao: "Conversador e muito apegado à família. Tem olhos azuis e as pontas do corpo mais escuras.",
-        foto: "https://upload.wikimedia.org/wikipedia/commons/1/16/Siamese_cat_Vaillante.JPG",
-        credito: "Meekahoo, CC BY-SA 3.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:Siamese_cat_Vaillante.JPG",
-        video: "https://www.youtube.com/@SimontheSiameseCat"
-    },
-    {
-        nome: "Maine Coon",
-        origem: "Estados Unidos",
-        descricao: "Uma das maiores raças do mundo. Apesar do tamanho, é conhecido por ser dócil e brincalhão.",
-        foto: "https://upload.wikimedia.org/wikipedia/commons/8/87/M%C3%A2le_Black_Silver_Blotched_Tabby.jpeg",
-        credito: "Wikimedia Commons, CC BY-SA 4.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:M%C3%A2le_Black_Silver_Blotched_Tabby.jpeg",
-        video: "https://www.youtube.com/@lifewithmainecooncats"
-    },
-    {
-        nome: "Sphynx",
-        origem: "Canadá",
-        descricao: "O famoso gato sem pelo. É carinhoso, sente frio com facilidade e precisa de banhos regulares.",
-        foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sphynx_-_cat._img_031.jpg/960px-Sphynx_-_cat._img_031.jpg",
-        credito: "Dmitry Makeev, CC BY-SA 4.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:Sphynx_-_cat._img_031.jpg",
-        video: "https://www.youtube.com/@smeagolandgrootthesphynxca5609"
-    },
-    {
-        nome: "Bengal",
-        origem: "Estados Unidos",
-        descricao: "Tem manchas que lembram um leopardo. É cheio de energia e adora escalar e brincar.",
-        foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Paintedcats_Red_Star_standing.jpg/960px-Paintedcats_Red_Star_standing.jpg",
-        credito: "Lightburst, CC BY-SA 4.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:Paintedcats_Red_Star_standing.jpg",
-        video: "https://www.youtube.com/@HenrytheBengal"
-    },
-    {
-        nome: "British Shorthair",
-        origem: "Reino Unido",
-        descricao: "Tem rosto redondo e pelo bem denso, como um ursinho. É calmo e independente.",
-        foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mystica_from_British_Empire_Cattery.jpg/960px-Mystica_from_British_Empire_Cattery.jpg",
-        credito: "BritishEmpire, CC BY-SA 3.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:Mystica_from_British_Empire_Cattery.jpg",
-        video: "https://www.youtube.com/@ZacBritishCat"
-    },
-    {
-        nome: "Ragdoll",
-        origem: "Estados Unidos",
-        descricao: "O nome quer dizer \"boneca de pano\", porque ele costuma relaxar todo no colo. É muito tranquilo.",
-        foto: "https://upload.wikimedia.org/wikipedia/commons/6/64/Ragdoll_from_Gatil_Ragbelas.jpg",
-        credito: "Simone Johnsson, CC BY-SA 2.0",
-        fonte: "https://commons.wikimedia.org/wiki/File:Ragdoll_from_Gatil_Ragbelas.jpg",
-        video: "https://www.youtube.com/@pearlsragdolls"
-    }
-];
+// A lista "gatos" vem do dados.js, que é carregado antes deste arquivo.
+// .filter cria uma lista nova só com os itens que passam no teste.
+// Aqui, só os gatos que têm um canal de vídeo aparecem na página inicial.
+const racas = gatos.filter((gato) => gato.video);
 
 
 // ===== 2. EMBARALHANDO A CADA F5 =====

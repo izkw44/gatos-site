@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Página da biblioteca: uma grade de gatos com busca e filtros, como uma loja, mas sem venda. -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Gatos</title>
+    <!-- O style.css tem o visual do site todo. O biblioteca.css tem só o que é desta página. -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="biblioteca.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Sarina&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1>Biblioteca de Gatos</h1>
+
+    <!-- index.html#racas = abre a página inicial já na parte das raças. -->
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="index.html#racas">Raça</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="biblioteca.html">Biblioteca</a>
+    </nav>
+
+    <main>
+        <!-- ===== BUSCA E FILTROS =====
+             O value de cada opção é o que o biblioteca.js usa para filtrar.
+             value="" quer dizer "sem filtro". -->
+        <form id="filtros">
+            <label class="busca">Buscar
+                <input type="search" name="busca" placeholder="Nome, cor, país...">
+            </label>
+
+            <label>Tamanho
+                <select name="tamanho">
+                    <option value="">Todos</option>
+                    <option>Pequeno</option>
+                    <option>Médio</option>
+                    <option>Grande</option>
+                </select>
+            </label>
+
+            <!-- As cores e as origens são preenchidas pelo biblioteca.js, a partir do dados.js. -->
+            <label>Cor
+                <select name="cor">
+                    <option value="">Todas</option>
+                </select>
+            </label>
+
+            <label>Origem
+                <select name="origem">
+                    <option value="">Todas</option>
+                </select>
+            </label>
+
+            <!-- Nas faixas, o value é "menor-maior". -->
+            <label>Peso
+                <select name="peso">
+                    <option value="">Todos</option>
+                    <option value="0-4">Até 4 kg</option>
+                    <option value="4-7">De 4 a 7 kg</option>
+                    <option value="7-99">Mais de 7 kg</option>
+                </select>
+            </label>
+
+            <label>Valor estimado
+                <select name="valor">
+                    <option value="">Todos</option>
+                    <option value="0-2000">Até R$ 2.000</option>
+                    <option value="2000-5000">R$ 2.000 a R$ 5.000</option>
+                    <option value="5000-999999">Mais de R$ 5.000</option>
+                </select>
+            </label>
+
+            <!-- type="reset" volta todos os campos ao começo. -->
+            <button type="reset" class="botao">Limpar</button>
+        </form>
+
+        <!-- aria-live faz o leitor de tela avisar quando este texto muda. -->
+        <p id="contagem" aria-live="polite"></p>
+
+        <!-- Os cartões entram aqui pelo biblioteca.js. -->
+        <div id="grade"></div>
+    </main>
+
+    <!-- <dialog> é uma janela que abre por cima da página.
+         Fica escondida até o biblioteca.js mandar abrir, e a tecla Esc já fecha sozinha. -->
+    <dialog id="janela" aria-labelledby="janela-nome">
+        <button id="fechar" aria-label="Fechar">
+            <svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+        <figure>
+            <img id="janela-foto" alt="">
+            <figcaption><a id="janela-credito" target="_blank" rel="noopener"></a></figcaption>
+        </figure>
+        <div class="janela-texto">
+            <h2 id="janela-nome"></h2>
+            <p id="janela-descricao"></p>
+            <!-- <dl> é uma lista de nome e valor: <dt> é o nome, e <dd> é o valor. -->
+            <dl id="janela-dados"></dl>
+            <h3>História</h3>
+            <p id="janela-historia"></p>
+            <a id="janela-video" class="botao" target="_blank" rel="noopener">Ver vídeos no YouTube</a>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>Este site não vende gatos. Os valores são estimativas e mudam conforme o criador e a região.</p>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="biblioteca.js"></script>
+</body>
+</html>

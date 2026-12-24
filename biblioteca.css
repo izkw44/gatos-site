@@ -1,0 +1,346 @@
+/* Visual só da página da biblioteca. As cores e fontes seguem o style.css. */
+
+main {
+    max-width: 1300px;
+    margin: 40px auto 70px;
+    padding: 0 10px;
+    font-family: "Fredoka", sans-serif;
+    color: rgb(90, 55, 30);
+}
+
+/* Elementos com hidden somem sempre, mesmo que outra regra mude o display deles.
+   !important faz esta regra ganhar das outras. */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ===== BUSCA E FILTROS ===== */
+
+#filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end; /* alinha todos pela parte de baixo */
+    gap: 15px;
+    padding: 25px;
+    background-color: rgb(250, 243, 230);
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.25);
+}
+
+#filtros label {
+    flex: 1 1 140px; /* dividem o espaço, com no mínimo uns 140px cada */
+    font-size: 16px;
+}
+
+/* A busca ocupa uma linha inteira */
+#filtros .busca {
+    flex-basis: 100%;
+}
+
+#filtros input,
+#filtros select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    margin-top: 5px;
+    padding: 0 12px;
+    border: 2px solid rgb(200, 174, 140);
+    border-radius: 15px;
+    background-color: white;
+    color: inherit;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#filtros input:focus,
+#filtros select:focus {
+    outline: none;
+    border-color: rgb(90, 55, 30);
+}
+
+#contagem {
+    width: fit-content;
+    margin: 25px auto;
+    padding: 8px 22px;
+    background-color: rgb(235, 215, 185);
+    border-radius: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+/* ===== GRADE ===== */
+
+#grade {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colunas iguais no computador */
+    gap: 20px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column; /* foto, nome, descrição e valor, um embaixo do outro */
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background-color: rgb(250, 243, 230);
+    box-shadow: 0 5px 14px rgba(90, 55, 30, 0.25);
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-6px); /* sobe um pouquinho */
+    box-shadow: 0 12px 22px rgba(90, 55, 30, 0.35);
+}
+
+.cartao img {
+    width: 100%;
+    aspect-ratio: 1; /* altura igual à largura: sempre quadrada */
+    object-fit: cover;
+    object-position: top;
+    border-radius: 18px;
+}
+
+.cartao-nome {
+    margin-top: 10px;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* Mostra só duas linhas da descrição e termina com "..." */
+.cartao-descricao {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin: 5px 0 10px;
+    font-size: 15px;
+}
+
+.cartao-valor {
+    margin-top: auto; /* empurra para o fim do cartão, alinhando todos */
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* ===== JANELA DE DETALHES ===== */
+
+#janela {
+    box-sizing: border-box;
+    width: 80vw; /* vw = porcentagem da largura da tela */
+    height: 80vh; /* vh = porcentagem da altura da tela */
+    max-width: none;
+    padding: 35px 85px 35px 35px; /* mais espaço na direita, para o botão de fechar */
+    border: none;
+    border-radius: 35px;
+    background-color: rgb(250, 243, 230);
+    color: rgb(90, 55, 30);
+    font-family: "Fredoka", sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* [open] = só quando está aberta. Sem isso, o display: flex mostraria a janela fechada */
+#janela[open] {
+    display: flex;
+    gap: 40px;
+}
+
+/* O fundo escuro atrás da janela */
+#janela::backdrop {
+    background-color: rgba(50, 30, 15, 0.7);
+}
+
+#janela figure {
+    flex: 1; /* foto e texto dividem o espaço por igual */
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* deixa a foto encolher para caber na altura */
+    margin: 0;
+}
+
+#janela img {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 25px;
+}
+
+#janela figcaption {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 13px;
+}
+
+#janela figcaption a {
+    color: inherit;
+}
+
+.janela-texto {
+    flex: 1;
+    overflow-y: auto; /* se o texto for grande, rola só esta parte */
+    padding-right: 15px;
+}
+
+/* Tira a placa com gatinho, que é dos títulos da página inicial */
+#janela h2 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    text-align: left;
+    font-size: 42px;
+}
+
+#janela h2::before {
+    content: none;
+}
+
+#janela h3 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Duas colunas: o nome do dado e o valor dele */
+#janela-dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 20px;
+    padding: 18px;
+    background-color: rgb(235, 215, 185);
+    border-radius: 20px;
+}
+
+#janela-dados dt {
+    font-weight: 600;
+}
+
+#janela-dados dd {
+    margin: 0;
+}
+
+#fechar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(90, 55, 30);
+    cursor: pointer;
+}
+
+#fechar svg {
+    display: block;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+
+/* ===== TABLET ===== */
+
+@media (max-width: 900px) {
+    /* Foto em cima e texto embaixo, e a janela inteira rola */
+    #janela[open] {
+        display: block;
+    }
+
+    #janela img {
+        flex: none;
+        height: 45vh;
+    }
+
+    .janela-texto {
+        margin-top: 15px;
+        padding: 0;
+    }
+
+    #janela {
+        padding: 35px;
+    }
+
+    /* sticky = acompanha a rolagem, então dá para fechar de qualquer ponto */
+    #fechar {
+        position: sticky;
+        top: 0;
+        display: block;
+        margin-left: auto; /* empurra para a direita */
+        margin-bottom: -46px; /* deixa a foto subir para trás do botão */
+    }
+
+    /* 3 colunas no tablet e no celular */
+    #grade {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ===== CELULAR ===== */
+
+@media (max-width: 600px) {
+    main {
+        padding: 0;
+    }
+
+    #filtros {
+        gap: 12px;
+        padding: 18px;
+    }
+
+    #filtros label {
+        flex-basis: 40%; /* dois filtros por linha */
+    }
+
+    #grade {
+        gap: 8px;
+    }
+
+    /* Com 3 por linha, só cabem a foto e o nome. O resto aparece ao tocar */
+    .cartao {
+        padding: 6px;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .cartao img {
+        border-radius: 12px;
+    }
+
+    .cartao-nome {
+        margin: 6px 0;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    .cartao-descricao,
+    .cartao-valor {
+        display: none;
+    }
+
+    /* Um pouco maior que 80%, para o texto caber melhor */
+    #janela {
+        width: 92vw;
+        height: 85vh;
+        padding: 18px;
+        font-size: 17px;
+    }
+
+    #janela h2 {
+        font-size: 32px;
+    }
+}
