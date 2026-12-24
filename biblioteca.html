@@ -33,6 +33,11 @@
                 <input type="search" name="busca" placeholder="Nome, cor, país...">
             </label>
 
+            <!-- Este botão só aparece no celular: ele abre e fecha os filtros abaixo.
+                 type="button" = botão comum, que não envia o formulário.
+                 aria-expanded conta ao leitor de tela se os filtros estão abertos (true) ou fechados (false). -->
+            <button type="button" id="abrir-filtros" class="botao" aria-expanded="false">Mostrar filtros</button>
+
             <label>Tamanho
                 <select name="tamanho">
                     <option value="">Todos</option>

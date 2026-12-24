@@ -565,6 +565,21 @@ footer .botao {
         right: 35px;
     }
 
+    /* Menu em grade: 2 colunas iguais, então os 4 botões ficam alinhados e do mesmo tamanho */
+    nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 1fr = uma parte do espaço para cada coluna */
+        gap: 16px; /* espaço entre os botões, dos lados e em cima/embaixo */
+        max-width: 340px;
+        margin: 0 auto 30px;
+    }
+
+    nav a {
+        margin: 0; /* o espaço agora vem do gap */
+        padding: 10px;
+        font-size: 24px;
+    }
+
     h2 {
         padding: 14px 28px 20px;
         font-size: 32px;

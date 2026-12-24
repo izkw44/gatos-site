@@ -60,6 +60,11 @@ main {
     border-color: rgb(90, 55, 30);
 }
 
+/* O botão "Mostrar filtros" é só do celular. Em telas maiores, os filtros ficam sempre à vista */
+#abrir-filtros {
+    display: none;
+}
+
 #contagem {
     width: fit-content;
     margin: 25px auto;
@@ -304,6 +309,19 @@ main {
 
     #filtros label {
         flex-basis: 40%; /* dois filtros por linha */
+    }
+
+    /* Aqui o botão aparece, na linha inteira */
+    #abrir-filtros {
+        display: block;
+        width: 100%;
+    }
+
+    /* :not(...) = que NÃO tem. Enquanto o formulário não tem a classe "aberto",
+       somem os filtros (menos a busca) e o botão Limpar */
+    #filtros:not(.aberto) label:not(.busca),
+    #filtros:not(.aberto) button[type="reset"] {
+        display: none;
     }
 
     #grade {

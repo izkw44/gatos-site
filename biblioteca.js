@@ -8,6 +8,7 @@ const filtros = document.querySelector("#filtros");
 const grade = document.querySelector("#grade");
 const contagem = document.querySelector("#contagem");
 const janela = document.querySelector("#janela");
+const botaoFiltros = document.querySelector("#abrir-filtros"); // só aparece no celular
 
 
 // ===== 2. FUNÇÕES DE AJUDA =====
@@ -134,7 +135,28 @@ function filtrar() {
     contagem.textContent = total === 0
         ? "Nenhum gato encontrado. Tente tirar algum filtro."
         : total === 1 ? "1 gato encontrado" : total + " gatos encontrados";
+
+    atualizarBotaoFiltros(); // a quantidade de filtros em uso pode ter mudado
 }
+
+// Escreve o texto do botão que abre os filtros no celular.
+function atualizarBotaoFiltros() {
+    const aberto = filtros.classList.contains("aberto"); // contains = tem esta classe?
+
+    // Conta quantos filtros estão em uso. Assim a pessoa não esquece um filtro ligado
+    // quando eles estão escondidos. Exemplo: "Mostrar filtros (2)".
+    const emUso = [...filtros.querySelectorAll("select")].filter((campo) => campo.value).length;
+
+    botaoFiltros.textContent = (aberto ? "Esconder filtros" : "Mostrar filtros") + (emUso ? ` (${emUso})` : "");
+    botaoFiltros.setAttribute("aria-expanded", aberto);
+}
+
+// toggle coloca a classe "aberto" se ela não existe, e tira se já existe.
+// Quem mostra e esconde os filtros é o biblioteca.css, olhando para essa classe.
+botaoFiltros.addEventListener("click", () => {
+    filtros.classList.toggle("aberto");
+    atualizarBotaoFiltros();
+});
 
 filtros.addEventListener("input", filtrar); // toda vez que algum campo muda
 filtros.addEventListener("submit", (evento) => evento.preventDefault()); // Enter não recarrega a página
