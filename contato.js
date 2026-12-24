@@ -6,9 +6,17 @@
 // ===== 1. PARA ONDE VAI A MENSAGEM =====
 // DADOS DE TESTE: trocar pelos verdadeiros da cliente.
 
-// Só números: 55 (Brasil) + DDD + telefone. Exemplo: "5511999998888".
+// >>> TROCAR AQUI (1 de 3): WHATSAPP DA CLIENTE <<<
+// Escreva o número entre as aspas, só com números: 55 (Brasil) + DDD + telefone.
+// Sem espaço, sem traço, sem parênteses e sem o sinal de +.
+// Exemplo: para o telefone (11) 99999-8888, a linha ficaria assim:
+//     const numeroWhatsapp = "5511999998888";
 // Enquanto estiver vazio, o WhatsApp pede para a pessoa escolher o contato.
 const numeroWhatsapp = "";
+
+// >>> TROCAR AQUI (2 de 3): E-MAIL DA CLIENTE <<<
+// Troque só o que está entre as aspas. Exemplo:
+//     const emailContato = "nome.da.cliente@gmail.com";
 const emailContato = "contato@exemplo.com";
 
 
