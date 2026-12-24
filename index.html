@@ -30,8 +30,9 @@
     <!-- O título é um biscoito de três camadas, uma dentro da outra:
          <h1> = biscoito de fora, "recheio" = creme branco, "tampa" = biscoito de cima, atrás do texto.
          "gotas" é o recheio escorrendo. Fica vazio porque o desenho vem do CSS.
-         <span> é uma caixinha sem significado próprio, usada só para o CSS ter onde mexer. -->
-    <h1><span class="recheio"><span class="gotas"></span><span class="tampa">Mundo dos Gatos</span></span></h1>
+         <span> é uma caixinha sem significado próprio, usada só para o CSS ter onde mexer.
+         &nbsp; é um espaço que não deixa quebrar a linha: "dos Gatos" fica sempre junto. -->
+    <h1><span class="recheio"><span class="gotas"></span><span class="tampa">Mundo dos&nbsp;Gatos</span></span></h1>
 
     <!-- <nav>: área de navegação, ou seja, o menu. -->
     <nav>
@@ -186,6 +187,17 @@
         </form>
     </footer>
 
+    <!-- Botões que ficam parados no canto da tela: subir ao topo e descer ao fim.
+         O rolagem.js decide quando eles aparecem. -->
+    <div class="rolagem">
+        <button id="subir" aria-label="Voltar ao topo">
+            <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+        </button>
+        <button id="descer" aria-label="Ir para o fim da página">
+            <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+    </div>
+
     <!-- Liga o JavaScript. Fica no final porque o script procura os botões:
          eles precisam já existir na página quando ele rodar. -->
     <script src="script.js"></script>
@@ -197,6 +209,8 @@
     <script src="jogos.js"></script>
     <!-- E este cuida do envio de fotos e vídeos. -->
     <script src="contato.js"></script>
+    <!-- E este cuida dos botões de subir e descer. -->
+    <script src="rolagem.js"></script>
 </body>
 
 </html>

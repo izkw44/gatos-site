@@ -121,7 +121,20 @@
         <p>Este site não vende gatos. Os valores são estimativas e mudam conforme o criador e a região.</p>
     </footer>
 
+    <!-- Botões que ficam parados no canto da tela: subir ao topo e descer ao fim.
+         O rolagem.js decide quando eles aparecem. -->
+    <div class="rolagem">
+        <button id="subir" aria-label="Voltar ao topo">
+            <svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>
+        </button>
+        <button id="descer" aria-label="Ir para o fim da página">
+            <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+    </div>
+
     <script src="dados.js"></script>
     <script src="biblioteca.js"></script>
+    <!-- Este cuida dos botões de subir e descer. -->
+    <script src="rolagem.js"></script>
 </body>
 </html>

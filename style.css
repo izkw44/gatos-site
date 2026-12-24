@@ -664,6 +664,54 @@ footer .botao {
 }
 
 
+/* ===== BOTÕES DE SUBIR E DESCER ===== */
+
+.rolagem {
+    position: fixed; /* fica parado na tela, mesmo quando a página rola */
+    right: 20px; /* distância da direita da tela */
+    bottom: 20px; /* distância de baixo da tela */
+    z-index: 10; /* na frente de tudo na página */
+    display: flex;
+    flex-direction: column; /* um em cima do outro */
+    gap: 10px;
+}
+
+.rolagem button {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    display: none; /* começam escondidos, sem ocupar espaço */
+    justify-content: center;
+    align-items: center;
+    border: 3px solid white; /* contorno branco, como o recheio do biscoito */
+    border-radius: 50%;
+    background-color: rgb(90, 55, 30);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* O rolagem.js coloca esta classe quando o botão deve aparecer */
+.rolagem button.aparece {
+    display: flex; /* aparece, com a seta no centro */
+}
+
+.rolagem button:hover {
+    transform: scale(1.1);
+}
+
+.rolagem svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor; /* a seta usa a cor de texto do botão */
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
 /* ===== TABLET E CELULAR ===== */
 
 /* Até 900px, foto e texto não cabem lado a lado */
