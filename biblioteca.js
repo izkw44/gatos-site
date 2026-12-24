@@ -27,6 +27,8 @@ function textoPeso(gato) {
 }
 
 function textoValor(gato) {
+    // ! = não. Se o gato não tem valor no dados.js, mostra este texto e a função para aqui.
+    if (!gato.valor) return "Valor a consultar";
     return `R$ ${gato.valor[0].toLocaleString("pt-BR")} a R$ ${gato.valor[1].toLocaleString("pt-BR")}`;
 }
 
@@ -125,7 +127,7 @@ function filtrar() {
             && (!campos.cor.value || gato.cores.includes(campos.cor.value))
             && (!campos.origem.value || gato.origem === campos.origem.value || gato.regiao === campos.origem.value)
             && (!campos.peso.value || faixaCombina(gato.peso, campos.peso.value))
-            && (!campos.valor.value || faixaCombina(gato.valor, campos.valor.value));
+            && (!campos.valor.value || (gato.valor && faixaCombina(gato.valor, campos.valor.value)));
 
         cartoes[i].hidden = !passa; // hidden = escondido
         if (passa) total++; // ++ soma 1
