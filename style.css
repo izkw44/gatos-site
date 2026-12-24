@@ -175,15 +175,15 @@ header button svg {
 h1 {
     text-align: center; /* centraliza o texto */
     font-family: 'Sarina', cursive;
-    color: rgb(90, 55, 30);
-    text-shadow: 5px 5px 0px rgba(255, 253, 253, 0.7); /* sombra do texto: 5px à direita, 5px abaixo, sem desfoque */
+    color: rgb(245, 235, 220); /* letra clara, para aparecer no biscoito escuro */
+    text-shadow: 5px 5px 0px rgba(0, 0, 0, 0.35); /* sombra do texto: 5px à direita, 5px abaixo, sem desfoque */
     font-size: 75px;
     line-height: 1.2; /* altura de cada linha: 1.2 vezes o tamanho da letra */
-    background-color: rgb(235,215,185);
+    background-color: rgb(120, 78, 48); /* biscoito de fora: marrom */
     width: fit-content; /* a forma abraça o texto, em vez de ir de ponta a ponta */
-    max-width: 480px; /* largura máxima do texto: por isso ele quebra em duas linhas */
+    max-width: 568px; /* largura máxima: por isso o texto quebra em duas linhas */
     margin: 75px auto 40px; /* cima, lados, baixo. O auto nos lados centraliza */
-    padding: 20px 50px 30px; /* espaço dentro: cima, lados, baixo */
+    padding: 14px; /* a grossura da camada de biscoito, a de fora */
     border-radius: 90px; /* bem redondo, como a cabeça de um gato */
     /* sombra que segue o contorno inteiro, orelhas também (o box-shadow seguiria só o retângulo) */
     filter: drop-shadow(0 4px 8px rgba(90, 55, 30, 0.35));
@@ -200,7 +200,7 @@ h1::after {
     top: -30px; /* negativo = sobe para fora da forma */
     width: 110px;
     height: 110px;
-    background-color: rgb(235,215,185); /* mesma cor da forma, para parecer uma peça só */
+    background-color: inherit; /* herda a cor do h1, para parecer uma peça só */
     border-radius: 18px; /* deixa a ponta da orelha arredondada */
     transform: rotate(45deg); /* gira o quadrado e ele vira um losango, com a ponta para cima */
     z-index: -1; /* fica atrás do texto */
@@ -212,6 +212,82 @@ h1::before {
 
 h1::after {
     right: 50px; /* orelha direita */
+}
+
+/* CAMADAS DO TÍTULO
+   O recheio e a tampa repetem a forma de gato do <h1>, cada um menor que o anterior.
+   O biscoito é marrom, o recheio é branco, e a tampa é a mais escura, para destacar o texto. */
+.recheio,
+.tampa {
+    display: block; /* o span normalmente só abraça o texto; block faz ele virar uma caixa */
+    position: relative; /* referência para as orelhas de cada camada */
+    z-index: 0; /* mantém as orelhas desta camada na frente da camada de fora */
+}
+
+.recheio {
+    padding: 14px; /* a grossura do recheio que aparece */
+    background-color: white;
+    border-radius: 76px; /* 90 do biscoito - 14 da borda = curvas que se acompanham */
+}
+
+.tampa {
+    padding: 0 30px 10px;
+    background-color: rgb(90, 55, 30); /* marrom mais escuro que o de fora, para destacar a letra */
+    border-radius: 62px; /* 76 do recheio - 14 */
+}
+
+/* O recheio escorrendo: um desenho encostado na parte de baixo do recheio */
+.gotas {
+    position: absolute;
+    top: calc(100% - 2px); /* 100% = começa onde o recheio termina; os 2px evitam uma fresta */
+    left: 76px; /* pula as curvas dos cantos */
+    right: 76px;
+    aspect-ratio: 400 / 50; /* mesma proporção do desenho */
+    background: url("images/recheio-escorrendo.svg") top / 100% no-repeat;
+}
+
+/* As orelhas de cada camada */
+.recheio::before,
+.recheio::after,
+.tampa::before,
+.tampa::after {
+    content: "";
+    position: absolute;
+    background-color: inherit; /* inherit = herda: usa a mesma cor da camada dela */
+    transform: rotate(45deg);
+    z-index: -1; /* fica atrás do texto */
+}
+
+.recheio::before,
+.recheio::after {
+    top: -30px;
+    width: 82px;
+    height: 82px;
+    border-radius: 10px 24px; /* 10px na ponta da orelha, 24px nos lados, para emendar na curva sem bico */
+}
+
+.recheio::before {
+    left: 50px;
+}
+
+.recheio::after {
+    right: 50px;
+}
+
+.tampa::before,
+.tampa::after {
+    top: -27px;
+    width: 70px;
+    height: 70px;
+    border-radius: 8px 20px;
+}
+
+.tampa::before {
+    left: 42px;
+}
+
+.tampa::after {
+    right: 42px;
 }
 
 
@@ -619,9 +695,24 @@ footer .botao {
 /* Só vale em telas de até 600px de largura */
 @media (max-width: 600px) {
     h1 {
-        font-size: 50px;
-        padding: 15px 25px 20px; /* menos espaço nos lados, porque a tela é estreita */
+        font-size: 46px; /* cabe com folga dentro das camadas, mesmo em celular estreito */
+        padding: 8px; /* camadas mais finas, porque a tela é estreita */
         border-radius: 60px;
+    }
+
+    .recheio {
+        padding: 8px;
+        border-radius: 52px;
+    }
+
+    .tampa {
+        padding: 2px 5px 8px;
+        border-radius: 44px;
+    }
+
+    .gotas {
+        left: 45px;
+        right: 45px;
     }
 
     /* orelhas menores, para combinar com o título menor */
@@ -638,6 +729,37 @@ footer .botao {
 
     h1::after {
         right: 35px;
+    }
+
+    /* orelhas das camadas de dentro */
+    .recheio::before,
+    .recheio::after {
+        top: -22px;
+        width: 59px;
+        height: 59px;
+    }
+
+    .recheio::before {
+        left: 35px;
+    }
+
+    .recheio::after {
+        right: 35px;
+    }
+
+    .tampa::before,
+    .tampa::after {
+        top: -20px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .tampa::before {
+        left: 29px;
+    }
+
+    .tampa::after {
+        right: 29px;
     }
 
     /* Menu em grade: 2 colunas iguais, então os 4 botões ficam alinhados e do mesmo tamanho */

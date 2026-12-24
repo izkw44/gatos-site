@@ -27,7 +27,11 @@
 <!-- <body>: tudo o que aparece na tela fica aqui dentro. -->
 <body>
     <!-- <h1>: o título principal. O normal é ter só um por página. -->
-    <h1>Mundo dos Gatos</h1>
+    <!-- O título é um biscoito de três camadas, uma dentro da outra:
+         <h1> = biscoito de fora, "recheio" = creme branco, "tampa" = biscoito de cima, atrás do texto.
+         "gotas" é o recheio escorrendo. Fica vazio porque o desenho vem do CSS.
+         <span> é uma caixinha sem significado próprio, usada só para o CSS ter onde mexer. -->
+    <h1><span class="recheio"><span class="gotas"></span><span class="tampa">Mundo dos Gatos</span></span></h1>
 
     <!-- <nav>: área de navegação, ou seja, o menu. -->
     <nav>
@@ -36,6 +40,7 @@
         <a href="#">Início</a>
         <a href="#racas">Raça</a>
         <a href="#sobre">Sobre</a>
+        <a href="#jogos">Jogos</a>
         <!-- Este leva a outra página do site. -->
         <a href="biblioteca.html">Biblioteca</a>
     </nav>

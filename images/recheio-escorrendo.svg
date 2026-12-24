@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 50">
+    <!-- O recheio branco escorrendo no título. São seis gotas de tamanhos diferentes.
+         No d: H = linha na horizontal, V = linha na vertical, Q = curva, A = ponta redonda da gota. -->
+    <path fill="white" d="M0 0H400V2H367Q360 2 360 9V26A8 8 0 0 1 344 26V9Q344 2 337 2H281Q274 2 274 9V15A6 6 0 0 1 262 15V9Q262 2 255 2H255Q248 2 248 9V37A10 10 0 0 1 228 37V9Q228 2 221 2H167Q160 2 160 9V17A8 8 0 0 1 144 17V9Q144 2 137 2H87Q80 2 80 9V12A6 6 0 0 1 68 12V9Q68 2 61 2H58Q51 2 51 9V23A9 9 0 0 1 33 23V9Q33 2 26 2H0Z"/>
+</svg>
