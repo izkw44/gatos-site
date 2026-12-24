@@ -179,11 +179,6 @@ function abrirJanela(gato) {
     document.querySelector("#janela-descricao").textContent = gato.descricao;
     document.querySelector("#janela-historia").textContent = gato.historia;
 
-    // O botão de vídeo só aparece se o gato tiver um canal.
-    const video = document.querySelector("#janela-video");
-    video.hidden = !gato.video;
-    video.href = gato.video || "";
-
     // Monta a lista de dados. Cada item é um par: [nome, valor].
     const dados = [
         ["Origem", `${gato.origem} (${gato.regiao})`],
