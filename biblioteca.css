@@ -147,6 +147,12 @@ main {
     border: none;
     border-radius: 35px;
     background-color: rgb(250, 243, 230);
+    /* Os doodles rabiscados à mão, feitos só para esta janela. O desenho se repete até cobrir tudo.
+       Para deixar mais fortes ou mais apagados, mude o opacity dentro do doodles-janela.svg. */
+    background-image: url("images/doodles-janela.svg");
+    background-size: 520px; /* tamanho de cada repetição: menor = desenhos menores e mais juntos */
+    background-attachment: local; /* os desenhos rolam junto com o texto no celular */
+    scrollbar-color: rgb(200, 174, 140) transparent; /* barra de rolagem: cor da barra e do trilho dela */
     color: rgb(90, 55, 30);
     font-family: "Fredoka", sans-serif;
     font-size: 19px;
@@ -197,6 +203,15 @@ main {
     padding-right: 15px;
 }
 
+/* Uma névoa creme atrás dos textos, para os doodles não atrapalharem a leitura.
+   A sombra tem a mesma cor do fundo e espalha a névoa, sem deixar uma borda dura. */
+.janela-texto p,
+#janela h3,
+#janela figcaption a {
+    background-color: rgba(250, 243, 230, 0.85); /* o último número é a força da névoa */
+    box-shadow: 0 0 8px 6px rgba(250, 243, 230, 0.85);
+}
+
 /* Tira a placa com gatinho, que é dos títulos da página inicial */
 #janela h2 {
     margin: 0;
@@ -213,6 +228,7 @@ main {
 }
 
 #janela h3 {
+    width: fit-content; /* só a largura da palavra, para a névoa não cobrir a linha toda */
     margin: 0;
     font-size: 24px;
 }
