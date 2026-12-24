@@ -88,6 +88,24 @@
             </template>
         </section>
 
+        <!-- Recomendação de jogos com gatos. Os jogos ficam no jogos.js. -->
+        <section id="jogos">
+            <h2>Jogos de gato</h2>
+
+            <!-- Os cartões dos jogos entram aqui. -->
+            <div id="lista-jogos"></div>
+
+            <!-- O molde de cada cartão, como o das raças. -->
+            <template id="molde-jogo">
+                <article class="jogo">
+                    <h3 class="jogo-nome"></h3>
+                    <p class="jogo-info"></p>
+                    <p class="jogo-descricao"></p>
+                    <a class="botao" target="_blank" rel="noopener"></a>
+                </article>
+            </template>
+        </section>
+
         <!-- Parte para a pessoa mandar foto ou vídeo do gato dela. -->
         <section id="seu-gato">
             <h2>Mostre seu gato</h2>
@@ -170,6 +188,8 @@
     <script src="dados.js"></script>
     <!-- Este cuida das raças e dos veterinários. -->
     <script src="racas.js"></script>
+    <!-- Este cuida dos jogos. -->
+    <script src="jogos.js"></script>
     <!-- E este cuida do envio de fotos e vídeos. -->
     <script src="contato.js"></script>
 </body>

@@ -56,13 +56,27 @@ nav a:hover {
 header { 
     height: 500px; /* altura do banner */
     position: relative; /* vira a referência para as fotos com position: absolute */
-    overflow: hidden; /* esconde o que passar para fora do banner */
-    border-radius: 20px;
     /* flex organiza os botões em linha (as fotos ficam de fora, porque são absolute) */
     display: flex;
     justify-content: space-between; /* na horizontal: joga um botão para cada ponta */
     align-items: center; /* na vertical: centraliza */
     padding: 0 30px; /* distância dos botões até as laterais */
+}
+
+/* SOMBRA ATRÁS DO CARROSSEL
+   ::before cria um elemento extra só pelo CSS. Aqui ele é uma mancha marrom embaçada,
+   que escurece o fundo em volta das fotos e faz a passagem entre os dois ficar suave. */
+header::before {
+    content: ""; /* obrigatório para o elemento aparecer */
+    position: absolute;
+    top: 80px; /* distância até cada lado do banner */
+    left: 3%;
+    right: 3%;
+    bottom: -15px; /* negativo = passa um pouco para baixo das fotos */
+    background-color: rgba(90, 55, 30, 0.6); /* o último número é a força: menor = mais fraca */
+    border-radius: 80px;
+    filter: blur(35px); /* blur = desfoque. Maior = mais espalhada e suave */
+    z-index: -1; /* fica atrás das fotos */
 }
 
 /* Vale para as 5 fotos. O que muda de uma para outra está nas classes logo abaixo. */
@@ -297,7 +311,8 @@ h2::before {
     padding: 16px 16px 12px;
     background-color: rgb(200, 174, 140);
     border-radius: 45px;
-    filter: drop-shadow(0 8px 12px rgba(90, 55, 30, 0.35));
+    /* Duas sombras: uma curta, que marca a borda, e uma grande e suave, que mistura o quadro com o fundo */
+    filter: drop-shadow(0 8px 12px rgba(90, 55, 30, 0.35)) drop-shadow(0 18px 35px rgba(90, 55, 30, 0.55));
 }
 
 .moldura::before,
@@ -394,6 +409,66 @@ h2::before {
 .botao:hover {
     transform: scale(1.05);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===== JOGOS DE GATO ===== */
+
+#jogos {
+    max-width: 1100px;
+    margin: 0 auto 90px;
+    padding-top: 100px; /* espaço para o gatinho da placa */
+    font-family: "Fredoka", sans-serif;
+    color: rgb(90, 55, 30);
+}
+
+#jogos h2 {
+    margin-bottom: 50px;
+}
+
+#lista-jogos {
+    display: flex;
+    flex-wrap: wrap; /* os cartões que não cabem descem para a linha de baixo */
+    justify-content: center; /* a última linha fica no centro, mesmo com menos cartões */
+    gap: 25px;
+}
+
+.jogo {
+    box-sizing: border-box; /* a largura já inclui o padding */
+    width: 330px;
+    max-width: 100%; /* em tela estreita, encolhe junto */
+    display: flex;
+    flex-direction: column; /* nome, informações, texto e botão, um embaixo do outro */
+    align-items: flex-start; /* encosta tudo na esquerda, sem esticar o botão */
+    padding: 28px;
+    background-color: rgb(250, 243, 230);
+    border-radius: 35px;
+    box-shadow: 0 8px 20px rgba(90, 55, 30, 0.3);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.jogo-nome {
+    margin: 0 0 12px;
+    font-size: 27px;
+    line-height: 1.1;
+}
+
+/* Etiqueta com a plataforma e o preço */
+.jogo-info {
+    margin: 0;
+    padding: 5px 14px;
+    background-color: rgb(235, 215, 185);
+    border-radius: 15px;
+    font-size: 15px;
+}
+
+.jogo-descricao {
+    margin: 15px 0 20px;
+}
+
+.jogo .botao {
+    margin-top: auto; /* empurra para o fim do cartão, então os botões ficam alinhados */
 }
 
 
